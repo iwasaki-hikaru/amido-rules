@@ -1,0 +1,213 @@
+/*
+ * トップ以外のページ（サポート・動作確認・プライバシーなど）の見た目を、トップ（lp.css）にそろえる。
+ * site.css のあとに読む。見本のページ（demo/）は site.css だけで、見た目を変えない
+ * （App Store のスクリーンショットとアプリプレビューの撮影に使っているため）。
+ * - 色は lp.css と同じ（明るいグレーの地・太い黒の見出し・ライムの差し色）。
+ * - クラス名に「ad」「banner」などを使わない。広告ブロックのルールで隠されてしまうため。
+ */
+
+:root {
+  --bg: #e6e8eb;
+  --card: #ffffff;
+  --surface: #f1f3f5;
+  --text: #121418;
+  --muted: #555b64;
+  --border: #d3d7dc;
+  --link: #121418;
+  --lime: #cbef3f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111418;
+    --card: #1b1f24;
+    --surface: #242a31;
+    --text: #eef0f2;
+    --muted: #a4adb7;
+    --border: #2f353d;
+    --link: #eef0f2;
+  }
+}
+
+body {
+  font-feature-settings: "palt";
+}
+
+/* 本文のリンク：文字は本文の色、下線をライムにする */
+main a {
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+
+/* ヘッダー：トップと同じく、アイコン・名前・小さな「広告ブロック」 */
+
+.site-header {
+  max-width: 48rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 0;
+}
+
+.site-name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.site-name a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-name a::before {
+  content: "";
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: url("/assets/lp/icon.png") center / cover no-repeat;
+}
+
+.site-name a::after {
+  content: "広告ブロック";
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.site-nav ul {
+  gap: 0.25rem 1rem;
+  font-size: 0.9rem;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+/* 本文：白いカードに載せる */
+
+main {
+  max-width: 46rem;
+  margin: 0 12px 2rem;
+  padding: 8px 20px 2rem;
+  background: var(--card);
+  border-radius: 24px;
+}
+
+@media (min-width: 48rem) {
+  main {
+    margin: 0 auto 2.5rem;
+    padding: 16px 40px 2.5rem;
+  }
+}
+
+h1 {
+  font-size: clamp(1.8rem, 6vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.3;
+  margin: 1.5rem 0 1rem;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-weight: 800;
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 2.5rem;
+}
+
+h2::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--lime);
+  margin-bottom: 0.6rem;
+}
+
+h3 {
+  font-weight: 700;
+}
+
+.lead {
+  color: var(--muted);
+}
+
+code {
+  background: var(--surface);
+}
+
+/* 補足の枠 */
+.note {
+  background: var(--surface);
+  border-left: 0;
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+}
+
+/* できること：ライムの丸。できないこと：× のまま */
+.can-list li::before {
+  content: "";
+  top: 0.5em;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+/* 動作確認のページ */
+.check-item {
+  background: var(--surface);
+  border: 0;
+  border-radius: 18px;
+}
+
+.check-item h2::before {
+  display: none;
+}
+
+.check-target {
+  background: var(--card);
+}
+
+button {
+  color: var(--bg);
+  background: var(--text);
+  border-radius: 999px;
+  padding: 0.6rem 1.5rem;
+  font-weight: 700;
+}
+
+/* フッター */
+.site-footer {
+  max-width: 48rem;
+  border-top: 0;
+  padding-top: 0;
+  padding-bottom: 2.5rem;
+}
+
+.site-footer a {
+  color: var(--muted);
+}
