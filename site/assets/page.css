@@ -15,6 +15,7 @@
   --border: #d3d7dc;
   --link: #121418;
   --lime: #cbef3f;
+  --glass: rgba(230, 232, 235, 0.86);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -26,7 +27,13 @@
     --muted: #a4adb7;
     --border: #2f353d;
     --link: #eef0f2;
+    --glass: rgba(17, 20, 24, 0.86);
   }
+}
+
+/* 上に固定したヘッダーの下に、見出し（目次のリンク先）が隠れないように */
+html {
+  scroll-padding-top: 120px;
 }
 
 body {
@@ -43,16 +50,23 @@ main a {
 
 /* ヘッダー：トップと同じく、アイコン・名前・小さな「広告ブロック」 */
 
+/* 上に固定する（スマートフォンでもパソコンでも）。地は画面の幅いっぱい、中身は本文と同じ幅にそろえる */
 .site-header {
-  max-width: 48rem;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  max-width: none;
+  margin: 0 0 1rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 0;
+  gap: 0.25rem 1rem;
+  padding: 10px max(1rem, calc((100% - 46rem) / 2));
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--border);
 }
 
 .site-name {
@@ -86,6 +100,25 @@ main a {
 .site-nav ul {
   gap: 0.25rem 1rem;
   font-size: 0.9rem;
+}
+
+/* スマートフォンでは、ページの一覧を 1 行にして、横に動かせるようにする（ヘッダーを低く保つ） */
+@media (max-width: 47.99rem) {
+  .site-nav {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-nav ul {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
 }
 
 .site-nav a {

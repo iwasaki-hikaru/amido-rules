@@ -16,6 +16,7 @@
   --lime: #cbef3f;
   --line: #d3d7dc;
   --focus: #0a58ca;
+  --glass: rgba(230, 232, 235, 0.86);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -27,6 +28,7 @@
     --ink-note: #a4adb7;
     --line: #2f353d;
     --focus: #79b8ff;
+    --glass: rgba(17, 20, 24, 0.86);
   }
 }
 
@@ -39,6 +41,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* 上に固定したヘッダーの下に、見出しが隠れないように */
+  scroll-padding-top: 84px;
 }
 
 body {
@@ -89,8 +93,16 @@ a {
 
 /* ヘッダー */
 
+/* 上に固定する（スマートフォンでもパソコンでも） */
 .top-bar {
-  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 12px 0;
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line);
 }
 
 .top-bar .wrap {
