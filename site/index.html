@@ -1,77 +1,139 @@
 <!doctype html>
-<!-- 運営者へ：「【要記入：…】」の箇所は、公開前にすべて埋めてください（site/ の中を「要記入」で検索すると見つかります）。 -->
+<!--
+  運営者へ：
+  - トップのページ（宣伝のページを兼ねる）。スタイルは assets/lp.css、画像は assets/lp/。
+  - 画像は App Store のスクリーンショット（ios の build/submit-2026-10-17/）を縮めたもの。差し替えたら、ここも替える。
+  - 設定の手順の文言は、support.html の「設定のしかた」と合わせる。
+-->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="apple-itunes-app" content="app-id=6817764787">
-<title>あみど</title>
-<meta name="description" content="Safari で表示される広告を隠す、iPhone 向けのコンテンツブロッカーです。">
-<link rel="stylesheet" href="/assets/site.css">
+<title>あみど｜日本のサイトの広告を、無料で隠す</title>
+<meta name="description" content="iPhone の Safari 用の広告ブロック。日本のサイト向けの独自ルール入りで、無料で使えます。個人情報や閲覧履歴は集めません。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amido.goalspace.jp/">
+<meta property="og:title" content="あみど｜日本のサイトの広告を、無料で隠す">
+<meta property="og:description" content="iPhone の Safari 用の広告ブロック。日本のサイト向けの独自ルール入りで、無料で使えます。">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/lp.css">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
-<header class="site-header">
-  <p class="site-name"><a href="/" aria-current="page">あみど</a></p>
-  <nav class="site-nav" aria-label="サイト内のページ">
+
+<header class="top-bar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-current="page"><img src="/assets/lp/icon.png" alt="" width="36" height="36">あみど <small>広告ブロック</small></a>
+    <ul class="top-links">
+      <li class="wide-only"><a href="/sites">対応サイト</a></li>
+      <li><a href="/support">サポート</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="tag">iPhone の Safari 用</span>
+        <h1><span class="nb">日本のサイトの</span><span class="nb">広告を、</span><span class="nb"><span class="hl">無料で</span>隠す。</span></h1>
+        <p class="lead">ニュース、天気、レシピ、ゲーム攻略。よく見る日本のサイトに合わせた独自ルールで、広告をすっきり非表示にします。</p>
+        <a class="store-button" href="https://apps.apple.com/jp/app/id6817764787">App Store で見る</a>
+        <p class="fine">iPhone・iOS 17 以降。広告ブロックは無料です。</p>
+      </div>
+      <figure class="shot">
+        <img src="/assets/lp/news.jpg" width="720" height="1087" alt="あみど なし・あり の比べ。あり では、記事の上の広告の枠が消えている（見本のページ）">
+      </figure>
+    </div>
+  </section>
+
+  <section class="points" aria-label="あみどの特長">
+    <div class="wrap">
+      <ul>
+        <li>
+          <h2>日本のサイト向け</h2>
+          <p>海外のリストでは消えない、日本の広告配信や広告の枠も隠します。</p>
+          <a class="more" href="/sites">対応サイトを見る</a>
+        </li>
+        <li>
+          <h2>無料で使える</h2>
+          <p>広告ブロックは無料。登録もいりません。ルールはアプリが自動で更新します。</p>
+        </li>
+        <li>
+          <h2>閲覧履歴を集めない</h2>
+          <p>見たページは、アプリにも運営者にも分かりません。ルールの中身も公開しています。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature flip">
+    <div class="wrap">
+      <div>
+        <span class="tag lime">プレミアム（有料）</span>
+        <h2><span class="nb">消えないものも、</span><span class="nb"><span class="hl">自分で</span>隠せる。</span></h2>
+        <ul class="checks">
+          <li>じゃまな部分を、タップで選んで隠す</li>
+          <li>SNS の共有ボタン・通知の案内・Cookie の帯も隠す</li>
+          <li>追跡の通信を、読み込む前に止める</li>
+        </ul>
+        <p class="note">隠れる部分はサイトによって違います。トラッキング防止は、すべての追跡を防ぐものではありません。</p>
+      </div>
+      <figure class="shot">
+        <img src="/assets/lp/choose.jpg" width="720" height="976" alt="「いま話題 あなたへのおすすめ」の枠をタップで選んで隠す前と後（見本のページ）" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap">
+      <div>
+        <span class="tag">はじめ方</span>
+        <h2>オンにする<span class="hl">だけ</span>。</h2>
+        <ol class="steps">
+          <li><strong>App Store から入れる</strong><span>無料でダウンロードできます。</span></li>
+          <li><strong>設定で 2 つをオンにする</strong><span>「設定」→「アプリ」→「Safari」→「機能拡張」で、「あみど 基本」と「あみど プラス」をオン。</span></li>
+          <li><strong>Safari を開く</strong><span>あとは、いつもどおりに見るだけです。</span></li>
+        </ol>
+        <p class="note">iOS 17 では「設定」→「Safari」→「機能拡張」です。くわしくは<a href="/support#setup">設定のしかた</a>へ。</p>
+      </div>
+      <figure class="shot">
+        <img src="/assets/lp/setup.jpg" width="720" height="516" alt="設定の手順を示すアプリの画面" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <div class="panel">
+        <h2><span class="nb">広告ブロックは、</span><span class="nb">無料です。</span></h2>
+        <p>日本のサイト向けの独自ルール入り。</p>
+        <a class="store-button" href="https://apps.apple.com/jp/app/id6817764787">App Store で見る</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-end">
+  <div class="wrap">
     <ul>
+      <li><a href="/sites">対応サイト</a></li>
       <li><a href="/support">サポート</a></li>
       <li><a href="/check">動作確認</a></li>
       <li><a href="/privacy">プライバシー</a></li>
       <li><a href="/terms">利用規約</a></li>
       <li><a href="/licenses">ライセンス</a></li>
+      <li><a href="/tokushoho">特定商取引法に基づく表記</a></li>
+      <li><a href="https://github.com/iwasaki-hikaru/amido-rules">ルールの公開（GitHub）</a></li>
     </ul>
-  </nav>
-</header>
-
-<main id="main">
-  <h1>あみど</h1>
-  <p class="lead">Safari で表示される広告を隠す、iPhone 向けのコンテンツブロッカーです。個人情報や閲覧履歴は集めません。</p>
-  <p><a href="https://apps.apple.com/jp/app/id6817764787">App Store で見る</a></p>
-
-  <h2>ページの一覧</h2>
-  <ul class="page-list">
-    <li>
-      <a href="/support">サポート</a>
-      <p>設定のしかた、よくある質問、お問い合わせ</p>
-    </li>
-    <li>
-      <a href="/check">動作確認</a>
-      <p>広告ブロックが働いているかを、Safari で確かめます</p>
-    </li>
-    <li>
-      <a href="/privacy">プライバシーポリシー</a>
-      <p>情報の扱い（個人情報や閲覧履歴は集めません。受け取るのは、報告とお問い合わせの内容だけです）</p>
-    </li>
-    <li>
-      <a href="/terms">利用規約</a>
-      <p>アプリと有料機能の利用条件</p>
-    </li>
-    <li>
-      <a href="/licenses">ライセンス</a>
-      <p>使っているリストとツールの権利表記</p>
-    </li>
-    <li>
-      <a href="/tokushoho">特定商取引法に基づく表記</a>
-      <p>販売事業者、価格、支払いと解約</p>
-    </li>
-  </ul>
-
-  <h2>このサイトについて</h2>
-  <p>このサイトは、アプリが使うブロックのルールも配信しています。ルールの作り方と中身は、次の場所で公開しています。</p>
-  <p>https://github.com/iwasaki-hikaru/amido-rules</p>
-  <p>このサイトは、Cookie、解析ツール、外部のフォントや画像を使っていません。</p>
-</main>
-
-<footer class="site-footer">
-  <ul>
-    <li><a href="/tokushoho">特定商取引法に基づく表記</a></li>
-  </ul>
-  <p>© 2026 Hikaru Iwasaki</p>
+    <p>このサイトは、アプリが使うブロックのルールも配信しています。Cookie、解析ツール、外部のフォントや画像は使っていません。</p>
+    <p>© 2026 Hikaru Iwasaki</p>
+  </div>
 </footer>
 </body>
 </html>

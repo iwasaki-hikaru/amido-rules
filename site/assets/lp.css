@@ -1,0 +1,455 @@
+/*
+ * トップのページ（index.html）だけのスタイル。ほかのページは site.css。
+ * - App Store のスクリーンショットと同じ見た目にする（明るいグレーの地・太い黒の見出し・ライムの差し色）。
+ *   色は ios の scripts/compose-screenshots.swift と同じ。
+ * - 外部のフォントや画像は読み込まない（CSP で 'self' だけを許している）。
+ * - クラス名やファイル名に「ad」「banner」などを使わない。広告ブロックのルールで隠されてしまうため。
+ */
+
+:root {
+  color-scheme: light dark;
+  --ground: #e6e8eb;
+  --card: #ffffff;
+  --ink: #121418;
+  --ink-soft: #3d424a;
+  --ink-note: #555b64;
+  --lime: #cbef3f;
+  --line: #d3d7dc;
+  --focus: #0a58ca;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #111418;
+    --card: #1b1f24;
+    --ink: #eef0f2;
+    --ink-soft: #c9ced4;
+    --ink-note: #a4adb7;
+    --line: #2f353d;
+    --focus: #79b8ff;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  font-feature-settings: "palt";
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 10;
+  background: var(--card);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ヘッダー */
+
+.top-bar {
+  padding: 16px 0;
+}
+
+.top-bar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+.brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+}
+
+.brand small {
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--ink-note);
+}
+
+.top-links {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.top-links a {
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+
+.top-links a:hover {
+  text-decoration: underline;
+}
+
+/* ボタンと札 */
+
+.store-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.store-button:hover {
+  opacity: 0.88;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.tag.lime {
+  background: var(--lime);
+  color: #121418;
+}
+
+.hl {
+  background: var(--lime);
+  color: #121418;
+  padding: 0 0.12em;
+  border-radius: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 最初の画面 */
+
+.hero {
+  padding: 24px 0 56px;
+}
+
+.hero .wrap {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero h1 {
+  margin: 14px 0 16px;
+  font-size: clamp(2.3rem, 9vw, 3.9rem);
+  line-height: 1.25;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.nb {
+  display: inline-block;
+}
+
+.hero .lead {
+  margin: 0 0 24px;
+  font-size: 1.08rem;
+  color: var(--ink-soft);
+}
+
+.hero .fine {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-note);
+}
+
+.shot {
+  margin: 0 auto;
+  max-width: 420px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #e6e8eb;
+}
+
+/* 3 つの特長 */
+
+.points {
+  padding: 8px 0 64px;
+}
+
+.points ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.points li {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 24px;
+}
+
+.points h2 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.points p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.points .more {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+/* 見出しつきの節 */
+
+.feature {
+  padding: 56px 0;
+}
+
+.feature .wrap {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.feature h2 {
+  margin: 12px 0 16px;
+  font-size: clamp(1.9rem, 7vw, 2.8rem);
+  line-height: 1.3;
+  font-weight: 900;
+}
+
+.feature p {
+  color: var(--ink-soft);
+}
+
+.checks {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.checks li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.checks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+.note {
+  font-size: 0.82rem;
+  color: var(--ink-note);
+}
+
+/* はじめ方 */
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 18px 52px;
+  min-height: 40px;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.steps strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.steps span {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* 最後の呼びかけ */
+
+.closing {
+  padding: 24px 0 64px;
+}
+
+.closing .panel {
+  background: var(--ink);
+  color: var(--ground);
+  border-radius: 28px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.closing h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.closing p {
+  margin: 0 0 24px;
+  color: inherit;
+  opacity: 0.8;
+}
+
+.closing .store-button {
+  background: var(--lime);
+  color: #121418;
+}
+
+/* フッター */
+
+.site-end {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 40px;
+  font-size: 0.85rem;
+  color: var(--ink-note);
+}
+
+.site-end ul {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.site-end a {
+  color: var(--ink-soft);
+}
+
+.site-end p {
+  margin: 4px 0;
+}
+
+/* 広い画面 */
+
+@media (min-width: 820px) {
+  .hero {
+    padding: 40px 0 80px;
+  }
+
+  .hero .wrap,
+  .feature .wrap {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+  }
+
+  .feature.flip .wrap {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  .feature.flip .wrap > .shot {
+    order: -1;
+  }
+
+  .points ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .top-links .wide-only {
+    display: none;
+  }
+}
