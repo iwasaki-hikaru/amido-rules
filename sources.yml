@@ -32,6 +32,14 @@ sources:
     category: annoyance
     enabled: true
 
+  # Cookie の同意の帯を隠す（2026-12-04 に追加。運営者の決定）。ライセンスは上の 2 つと同じ（配布物の先頭は CC BY 3.0）
+  - name: EasyList Cookie List
+    url: https://secure.fanboy.co.nz/fanboy-cookiemonster.txt
+    license: CC-BY-SA-3.0
+    attribution: The EasyList authors (https://easylist.to/)
+    category: annoyance
+    enabled: true
+
   - name: 自作ルール（annoyance）
     path: custom/annoyance.txt
     license: CC-BY-SA-3.0

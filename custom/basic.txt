@@ -134,3 +134,27 @@ news.livedoor.com###taboola-below-home-thumbnails-mobile
 ! 根拠: https://www.nikkansports.com/ (2026-09-29)
 ! 観察: gpt.js と apstag.js のすぐ後に <script id="dm-script" src="https://tag.durationmedia.net/sites/11524/dm.js">。https://www.nikkansports.com/ads.txt に durationmedia.net の DIRECT の行（広告枠の販売者）。dm.js の中身は取れていない
 ||tag.durationmedia.net^$third-party
+! 根拠: https://news.mynavi.jp/ (2026-12-04)
+! 観察: aladdin.genieesspv.jp/yie/ld/api/ad_call/v2?zoneid=… を 8 回呼ぶ（広告枠ごとの呼び出し）。jin115.com・alfalfalfa.com でも同じ。genieesspv.jp は Geniee の SSP。EasyPrivacy にはあるが EasyList にはない
+||genieesspv.jp^$third-party
+! 根拠: https://news.mynavi.jp/ (2026-12-04)
+! 観察: js.gsspcln.jp/j/gnsrcmd.*.min.js と works.gsspcln.jp/w/ad_format/deliveryRestrict.js（Geniee の配信のスクリプト）
+||gsspcln.jp^$third-party
+! 根拠: https://news.mynavi.jp/ (2026-12-04)
+! 観察: ra.gssprt.jp・rj.gssprt.jp への送信（Geniee の配信の記録）
+||gssprt.jp^$third-party
+! 根拠: https://jin115.com/ (2026-12-04)
+! 観察: rt.gsspat.jp への送信（Geniee）。news.mynavi.jp・alfalfalfa.com でも同じ
+||gsspat.jp^$third-party
+! 根拠: https://alfalfalfa.com/ (2026-12-04)
+! 観察: cpt.geniee.jp のヘッダー入札のスクリプトと genieejapan-d.openx.net の枠。jin115.com・news.mynavi.jp も cpt.geniee.jp を読む。会社のサイト（geniee.co.jp）は対象にしない
+||cpt.geniee.jp^$third-party
+! 根拠: https://news.mynavi.jp/ (2026-12-04)
+! 観察: ds.uncn.jp/pb/0/bid.json（入札）。www.j-cast.com は as.uncn.jp・ds.uncn.jp、www.oricon.co.jp は rtbf.uncn.jp、www.jiji.com/sp/ も ds.uncn.jp を読む。uncn.jp は UNCN（ユニコーン）の広告配信
+||uncn.jp^$third-party
+! 根拠: https://www.jiji.com/sp/ (2026-12-04)
+! 観察: api.relaido.jp/bid/v1/sprebid（Prebid の入札）と api.relaido.jp/tr/v1/prebid/sync.html。relaido.jp は動画広告の配信
+||relaido.jp^$third-party
+! 根拠: https://www.oricon.co.jp/ (2026-12-04)
+! 観察: adn.caprofitx.com と cdn.caprofitx.com を読む（上の cdn.caprofitx.com と同じ CA ProFit-X の配信）。alfalfalfa.com も adn.caprofitx.com を読む
+||adn.caprofitx.com^$third-party

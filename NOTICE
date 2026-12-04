@@ -22,12 +22,13 @@ EasyList
           公開のたびの report.json（GitHub Actions の実行と GitHub Release に添付）に記録しています。
 
 
-Fanboy's Social Blocking List / Fanboy's Notifications List
------------------------------------------------------------
+Fanboy's Social Blocking List / Fanboy's Notifications List / EasyList Cookie List
+---------------------------------------------------------------------------------
 著作者    The EasyList authors (https://easylist.to/)
-題名      Fanboy's Social Blocking List、Fanboy's Notifications List
+題名      Fanboy's Social Blocking List、Fanboy's Notifications List、EasyList Cookie List
 元の場所  https://secure.fanboy.co.nz/fanboy-social.txt
           https://secure.fanboy.co.nz/fanboy-notifications.txt
+          https://secure.fanboy.co.nz/fanboy-cookiemonster.txt
 ライセンス  配布物の先頭は CC BY 3.0（http://creativecommons.org/licenses/by/3.0/）。
             元のファイルがある EasyList のリポジトリでは、GNU GPL 第 3 版以降と
             CC BY-SA 3.0 以降のデュアルライセンス（https://easylist.to/pages/licence.html）。
@@ -110,11 +111,13 @@ EasyList
               use, are not included.
             - Combined with the custom rules (basic category).
 
-Fanboy's Social Blocking List / Fanboy's Notifications List
+Fanboy's Social Blocking List / Fanboy's Notifications List / EasyList Cookie List
   Authors:  The EasyList authors (https://easylist.to/)
-  Titles:   Fanboy's Social Blocking List, Fanboy's Notifications List
+  Titles:   Fanboy's Social Blocking List, Fanboy's Notifications List,
+            EasyList Cookie List
   Source:   https://secure.fanboy.co.nz/fanboy-social.txt
             https://secure.fanboy.co.nz/fanboy-notifications.txt
+            https://secure.fanboy.co.nz/fanboy-cookiemonster.txt
   License:  The header of the distributed files states CC BY 3.0
             (http://creativecommons.org/licenses/by/3.0/).
             In the EasyList repository, where the source files are kept,

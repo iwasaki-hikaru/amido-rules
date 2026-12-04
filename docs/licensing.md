@@ -31,6 +31,7 @@
 | EasyList | basic（無料） | CC BY-SA 3.0 | [2.](#2-easylist) |
 | Fanboy's Social Blocking List | annoyance（プレミアム） | CC BY-SA 3.0 | 2026-10-01 に採用。[2.](#2-easylist) の「Fanboy's Social Blocking List・Fanboy's Notifications List」 |
 | Fanboy's Notifications List | annoyance（プレミアム） | CC BY-SA 3.0 | 同上 |
+| EasyList Cookie List | annoyance（プレミアム） | CC BY-SA 3.0 | 2026-12-04 に採用（運営者の決定）。先頭の行は CC BY 3.0 で、Fanboy の 2 つと同じ扱い。Cookie の同意の帯を隠す。2026-10-01 に同意のダイアログを隠すルールを除いた方針は、Cookie の同意については改めた |
 | EasyPrivacy | privacy（プレミアム） | CC BY-SA 3.0 | 2026-10-02 に採用。CNAME の節は、`.jp` を含む行を除いて外している。[2.](#2-easylist) の「EasyPrivacy」 |
 
 ---
