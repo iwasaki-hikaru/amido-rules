@@ -213,3 +213,17 @@
   color: #e8590c;
   margin: 6px 0 0;
 }
+
+/* 写真の多いページ（demo/fullpage.html）。写真は画面に入ってから読み込む（/assets/demo-lazy.js）。
+   読み込む前は、多くのサイトと同じく、写真の場所が空のまま */
+.demo-lazy {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  background: #eef0f2;
+  /* 読み込む前に、写真の説明（alt）の文字を出さない */
+  color: transparent;
+  margin: 12px 0;
+}

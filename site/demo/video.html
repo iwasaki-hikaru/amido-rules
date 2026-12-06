@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- 運営者へ：App Store のスクリーンショット用の見本のページ（動画サイト）。
+     動画も広告もすべて作り物（実在の動画・チャンネル・広告ではない）。実在のロゴや商標は使わない。
+     広告の出し方は、あみどの「動画」の拡張（ios の WebExtension）が実際に働く形にそろえている：
+     - プレーヤーの情報（ytInitialPlayerResponse）に adPlacements があるときだけ、再生前の広告を出す（拡張の page.js が取り除く）
+     - 一覧の中の広告は ytm-promoted-sparkles-web-renderer の要素（拡張の content.css が隠す）
+     見た目用のクラス名には「ad」「banner」「promo」「sponsor」などを使わない（基本のルールで隠れないように） -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>見本のページ（動画）｜あみど</title>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/demo.css">
+<link rel="stylesheet" href="/assets/demo-video.css">
+<!-- サイトの CSP（script-src 'self'）でページの中に直接書いたスクリプトは動かないので、別のファイルにする -->
+<script src="/assets/demo-video-data.js"></script>
+</head>
+<body class="demo-vpage">
+<header class="site-header">
+  <p class="site-name"><a href="/">あみど</a></p>
+</header>
+<main id="main" class="demo-vmain">
+  <p class="demo-banner">これは「あみど」の見本のページです。動画と広告は見本で、実在のものではありません。</p>
+
+  <div id="movie_player" class="html5-video-player demo-vp demo-vp-wait">
+    <!-- 本編（作り物の風景） -->
+    <div class="demo-vp-scene" aria-label="紅葉の山の風景（見本）">
+      <span class="demo-vp-sun"></span>
+      <span class="demo-vp-mountain m1"></span>
+      <span class="demo-vp-mountain m2"></span>
+      <span class="demo-vp-mountain m3"></span>
+    </div>
+    <div class="demo-vp-controls">
+      <span class="demo-vp-time">0:04 / 8:24</span>
+      <span class="demo-vp-bar"><span class="demo-vp-bar-done"></span></span>
+    </div>
+    <!-- 再生前の広告（作り物）。プレーヤーに ad-showing が付いたときだけ見える -->
+    <div class="demo-vp-cm" aria-label="動画の広告（見本）">
+      <div class="demo-vp-cm-body">
+        <p class="demo-vp-cm-kicker">＼ 今だけ ／</p>
+        <p class="demo-vp-cm-big">最大<b>90%</b>OFF</p>
+        <p class="demo-vp-cm-cta">今すぐチェック ▶</p>
+      </div>
+      <span class="demo-vp-cm-label">広告 ・ 0:15</span>
+      <span class="demo-vp-cm-skip">5 秒後にスキップ</span>
+      <span class="demo-vp-cm-bar"></span>
+    </div>
+  </div>
+
+  <h1 class="demo-vtitle">秋の山をゆっくり歩く 紅葉の絶景ルート</h1>
+  <p class="demo-vmeta">見本チャンネル ・ 1.2万 回視聴 ・ 3日前</p>
+
+  <!-- 一覧の中の広告（作り物）。この要素の名前を、拡張の content.css が隠す -->
+  <ytm-promoted-sparkles-web-renderer class="demo-vsp">
+    <span class="demo-vsp-thumb"><b>無料</b></span>
+    <span class="demo-vsp-text">
+      <span class="demo-vsp-title">【期間限定】今すぐ無料でダウンロード！</span>
+      <span class="demo-vsp-meta"><span class="demo-vsp-tag">広告</span>見本のスポンサー</span>
+    </span>
+    <span class="demo-vsp-btn">インストール</span>
+  </ytm-promoted-sparkles-web-renderer>
+
+  <ul class="demo-vlist">
+    <li><span class="demo-vthumb t1"><i>12:08</i></span><span><b>秋のキャンプで作る かんたん鍋レシピ</b><small>見本チャンネル ・ 8,400 回視聴</small></span></li>
+    <li><span class="demo-vthumb t2"><i>6:31</i></span><span><b>朝の散歩が楽しくなる 3 つのコツ</b><small>見本チャンネル ・ 2.1万 回視聴</small></span></li>
+    <li><span class="demo-vthumb t3"><i>15:47</i></span><span><b>雨の日の古い町並み 静かなお寺めぐり</b><small>見本チャンネル ・ 5,900 回視聴</small></span></li>
+    <li><span class="demo-vthumb t4"><i>9:02</i></span><span><b>夜の港をのんびり歩く</b><small>見本チャンネル ・ 3,300 回視聴</small></span></li>
+  </ul>
+</main>
+<script src="/assets/demo-video.js"></script>
+</body>
+</html>

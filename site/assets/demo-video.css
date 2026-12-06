@@ -1,0 +1,305 @@
+/* 見本のページ（demo/video.html。動画サイト。App Store のスクリーンショット用）。
+   動画・チャンネル・広告はすべて作り物。実在のサイトの色やロゴはまねない。
+   クラス名に「ad」「banner」「promo」「sponsor」などを使わない（基本のルールで隠れないように） */
+.demo-vmain {
+  padding-bottom: 32px;
+}
+
+/* プレーヤー（16:9）。本編は作り物の風景 */
+.demo-vp {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: 12px -16px 0;
+  overflow: hidden;
+  background: #0d1117;
+}
+.demo-vp-scene {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #8ec5ff 0%, #ffd6a5 62%, #ffb38a 100%);
+}
+.demo-vp-sun {
+  position: absolute;
+  width: 18%;
+  aspect-ratio: 1;
+  left: 64%;
+  top: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7d6 0%, #ffe08a 60%, rgba(255, 224, 138, 0) 72%);
+}
+.demo-vp-mountain {
+  position: absolute;
+  bottom: 0;
+  height: 70%;
+}
+.demo-vp-mountain.m1 {
+  left: -10%;
+  width: 75%;
+  background: linear-gradient(180deg, #c8553d 0%, #8c2f1f 100%);
+  clip-path: polygon(0 100%, 48% 18%, 62% 34%, 100% 100%);
+}
+.demo-vp-mountain.m2 {
+  left: 35%;
+  width: 80%;
+  height: 58%;
+  background: linear-gradient(180deg, #e9a03b 0%, #b5651d 100%);
+  clip-path: polygon(0 100%, 40% 10%, 100% 100%);
+}
+.demo-vp-mountain.m3 {
+  left: 0;
+  width: 100%;
+  height: 26%;
+  background: linear-gradient(180deg, #4f772d 0%, #31572c 100%);
+  clip-path: polygon(0 40%, 22% 10%, 45% 35%, 70% 5%, 100% 30%, 100% 100%, 0 100%);
+}
+.demo-vp-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 12px 10px;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.demo-vp-time {
+  display: block;
+  margin-bottom: 6px;
+}
+.demo-vp-bar {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.45);
+}
+.demo-vp-bar-done {
+  display: block;
+  width: 2%;
+  height: 100%;
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+/* プレーヤーの準備中（ページを読み終えるまで）。くるくるだけを出す */
+.demo-vp-wait .demo-vp-scene,
+.demo-vp-wait .demo-vp-controls {
+  display: none;
+}
+.demo-vp-wait::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: demo-vp-spin 0.8s linear infinite;
+}
+@keyframes demo-vp-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 再生前の広告（作り物）。プレーヤーに ad-showing が付いたときだけ見える */
+.demo-vp-cm {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ff2d75 0%, #ff7a00 55%, #ffd000 100%);
+  color: #fff;
+}
+.ad-showing .demo-vp-cm {
+  display: block;
+}
+.ad-showing .demo-vp-controls {
+  display: none;
+}
+.demo-vp-cm-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-bottom: 6%;
+}
+.demo-vp-cm-body p {
+  margin: 0;
+}
+.demo-vp-cm-kicker {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.demo-vp-cm-big {
+  font-size: 1.9rem;
+  font-weight: 900;
+  line-height: 1.15;
+  text-shadow: 0 3px 0 rgba(120, 0, 40, 0.35);
+}
+.demo-vp-cm-big b {
+  font-size: 2.8rem;
+  color: #fff35c;
+  margin: 0 2px;
+}
+.demo-vp-cm-cta {
+  margin-top: 6px !important;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #fff;
+  color: #e8175d;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.demo-vp-cm-label {
+  position: absolute;
+  left: 10px;
+  bottom: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.demo-vp-cm-skip {
+  position: absolute;
+  right: 0;
+  bottom: 22px;
+  padding: 7px 12px;
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-right: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.demo-vp-cm-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 18%;
+  height: 4px;
+  background: #ffd84d;
+}
+
+.demo-vtitle {
+  font-size: 1.12rem;
+  line-height: 1.4;
+  margin: 12px 0 4px;
+}
+.demo-vmeta {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 0 0 12px;
+}
+
+/* 一覧の中の広告（作り物）。要素の名前（ytm-promoted-sparkles-web-renderer）を、拡張の content.css が隠す */
+.demo-vsp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #fff6e5;
+  border: 1px solid #ffc861;
+}
+.demo-vsp-thumb {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #7b2ff7 0%, #f107a3 100%);
+  color: #fff35c;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+.demo-vsp-text {
+  flex: 1;
+  min-width: 0;
+}
+.demo-vsp-title {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.demo-vsp-meta {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.demo-vsp-tag {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #1f2328;
+  color: #fff;
+  font-weight: 700;
+}
+.demo-vsp-btn {
+  flex: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #0a58ca;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* 関連の動画（作り物） */
+.demo-vlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.demo-vlist li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.demo-vlist li + li {
+  margin-top: 12px;
+}
+.demo-vlist b {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+.demo-vlist small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.demo-vthumb {
+  position: relative;
+  flex: none;
+  width: 150px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+}
+.demo-vthumb i {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 0.68rem;
+  font-style: normal;
+  font-weight: 700;
+}
+.demo-vthumb.t1 { background: linear-gradient(135deg, #f4a259 0%, #bc4b51 100%); }
+.demo-vthumb.t2 { background: linear-gradient(135deg, #8cb369 0%, #5b8e7d 100%); }
+.demo-vthumb.t3 { background: linear-gradient(135deg, #6d6875 0%, #b5838d 100%); }
+.demo-vthumb.t4 { background: linear-gradient(135deg, #22223b 0%, #4a4e69 60%, #f2e9e4 100%); }
